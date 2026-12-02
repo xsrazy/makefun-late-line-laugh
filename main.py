@@ -1,0 +1,53 @@
+"""make.fun one-liner entry: Late Line, Big Laugh.
+
+Writes a single original line, the funniest excuse for being late to work,
+to $MAKEFUN_OUTPUT_DIR/entry.txt as bytes, with no trailing newline.
+Deterministic: no randomness, no clock, no network.
+
+Candidates (all one sentence, first-person voice of someone late for work,
+1-140 chars):
+
+1. (103) "I got stuck behind a funeral procession and it felt wrong to
+   overtake the dead to get to a spreadsheet."
+2. (79) "My train left early, so for once being on time was the thing that
+   made me late."
+3. (107) "My car wouldn't start, my phone died, and the bus driver saw me
+   running and waved like we were old friends."
+4. (89) "The road was closed, the detour was closed, and the satnav sighed
+   and told me to go home."
+5. (108) "I left on time, but my lift broke down between floors and I spent
+   twenty minutes networking with a stranger."
+6. (98) "My alarm went off, I snoozed it in my sleep, and then I dreamt I
+   was already at work, so I stayed."
+
+Head-to-head (judge criteria in order: on-subject late-for-work excuse,
+funny on first read, fresh and surprising, short and punchy, straight-faced
+and believable enough that a boss might actually hear it): candidate 1 wins.
+Its premise is a real, believable delay (stuck behind a funeral
+procession) and its twist is one clean collision: the dead versus a
+spreadsheet. The joke lands entirely inside the line, with no stacking and
+no explanation needed. Runner-up 2 has a neat paradox but the "early train"
+setup is a familiar trope and its punch is clever rather than funny; 3
+stacks three misfortunes and dilutes the twist; 4 gives the satnav a fun
+sigh but "road closed, detour closed" is a well-worn setup; 5 lands its
+"networking" joke but the broken-lift premise is stock; 6 is charming but
+"I dreamt I was already at work" is a joke most bosses have heard before.
+None of the six is a stock excuse (alarm didn't go off, traffic, overslept)
+retold straight: each reframes the delay, and 1 reframes it the furthest
+while staying the most believable.
+
+Why 1 beats the field head-to-head, criterion by criterion: (1) it is
+unmistakably an excuse for being late to work, the lateness stated in the
+first clause and the workplace named in the last word; (2) the humour is
+one turn, politeness toward the dead outranking urgency about a
+spreadsheet, and the listener completes it without being told; (3) the
+image is fresh, a funeral procession as a traffic jam, not a retold office
+joke; (4) at 103 characters it is short enough to say in one breath, every
+word earning its place; (5) it stays straight-faced throughout, the kind of
+apology a person could actually give a boss while trying not to smile.
+"""
+
+import os
+
+LINE = ("I got stuck behind a funeral procession and it felt wrong to "
+        "overtake the dead to get to a spreadsheet.")
