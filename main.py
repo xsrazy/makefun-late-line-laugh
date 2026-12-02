@@ -61,3 +61,30 @@ assert 1 <= len(LINE) <= 140, "line must be 1-140 characters"
 assert LINE.strip(), "line must not be blank"
 assert "\n" not in LINE, "line must be a single line"
 assert LINE.count(".") == 1 and LINE.endswith("."), "line must be one sentence"
+
+
+def write_entry(out_dir):
+    """Write LINE to entry.txt in out_dir, world-readable (mode 0644).
+
+    The grader collects the output as a different user than the one the
+    program runs as, so the file must be readable by everyone: mode 0644,
+    and the folder 0755. Writing bytes (not text) keeps the file exactly
+    LINE with no trailing newline and no platform newline translation.
+    """
+    os.makedirs(out_dir, exist_ok=True)
+    os.chmod(out_dir, 0o755)
+    path = os.path.join(out_dir, "entry.txt")
+    with open(path, "wb") as f:
+        f.write(LINE.encode("utf-8"))
+    os.chmod(path, 0o644)
+    return path
+
+
+def main():
+    # MAKEFUN_OUTPUT_DIR is honoured when set; default is /output.
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    write_entry(out_dir)
+
+
+if __name__ == "__main__":
+    main()
