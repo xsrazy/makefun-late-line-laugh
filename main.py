@@ -51,3 +51,13 @@ import os
 
 LINE = ("I got stuck behind a funeral procession and it felt wrong to "
         "overtake the dead to get to a spreadsheet.")
+
+# Gate, checked at import time so a bad line fails fast instead of
+# writing an invalid entry: the sealed scorer requires UTF-8 text of 1-140
+# characters, not only whitespace, and the judge requires a single sentence
+# that is an excuse for being late to work. One trailing period is the whole
+# sentence: there is no second sentence, no hashtag, no stage direction.
+assert 1 <= len(LINE) <= 140, "line must be 1-140 characters"
+assert LINE.strip(), "line must not be blank"
+assert "\n" not in LINE, "line must be a single line"
+assert LINE.count(".") == 1 and LINE.endswith("."), "line must be one sentence"
